@@ -1,5 +1,5 @@
 :root {
-    /* Paleta Minimalista Premium (Dark Mode por defecto para mayor impacto) */
+    /* Paleta Minimalista Premium */
     --bg-main: #0B0F19;
     --text-main: #F8FAFC;
     --text-muted: #94A3B8;
@@ -27,7 +27,7 @@
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "Helvetica Neue", sans-serif;
     -webkit-tap-highlight-color: transparent;
-    user-select: none; /* Evita selección de texto accidental al hacer swipe */
+    user-select: none;
 }
 
 body {
@@ -37,11 +37,11 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    min-height: 100dvh; /* Para iOS Safari */
+    min-height: 100dvh; 
     overflow: hidden;
 }
 
-/* ================= OVERLAYS Y MODALES ================= */
+/*  OVERLAYS Y MODALES  */
 .overlay {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -98,7 +98,7 @@ body {
     -webkit-text-fill-color: transparent;
 }
 
-/* Título de Victoria (NUEVO) */
+/* Título de Victoria */
 .game-win-title {
     font-size: 2.5rem;
     font-weight: 800;
@@ -129,6 +129,7 @@ body {
     top: 0; left: 0; width: 100%; height: 100%;
     background: radial-gradient(circle at 50% 50%, #1E293B 0%, #0B0F19 100%);
     z-index: -1;
+    min-height: 100vh; /* Ajuste compatibilidad firefox */
 }
 
 .start-content {
@@ -143,9 +144,13 @@ body {
     font-weight: 900;
     letter-spacing: -2px;
     background: linear-gradient(135deg, #38BDF8, #818CF8);
+    background-clip: text; 
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0px 4px 20px rgba(56, 189, 248, 0.4));
+    filter: drop-shadow(0px 4px 15px rgba(56, 189, 248, 0.3)); 
+    display: block; 
+    line-height: 1.2; 
+    margin-bottom: 0.5rem; 
 }
 
 .instructions-modern {
@@ -172,7 +177,7 @@ body {
     color: var(--accent-color);
 }
 
-/* ================= BOTONES ================= */
+/*  BOTONES  */
 .btn-primary {
     background: var(--accent-color);
     color: #000;
@@ -228,7 +233,7 @@ body {
     color: #000;
 }
 
-/* ================= CABECERA DEL JUEGO ================= */
+/*  CABECERA DEL JUEGO  */
 #game-container {
     width: var(--board-size);
     display: flex;
@@ -300,7 +305,7 @@ header {
     font-size: 0.95rem;
 }
 
-/* ================= TABLERO Y FICHAS ================= */
+/*  TABLERO Y FICHAS  */
 .board-container {
     position: relative;
     width: var(--board-size);
@@ -334,7 +339,7 @@ header {
     pointer-events: none;
 }
 
-/* Fichas reales - Posicionadas absolutamente para permitir movimiento por Translate */
+/* Fichas reales - posicionadas absolutamente para permitir movimiento por Translate */
 .tile {
     position: absolute;
     top: 0; left: 0;
@@ -352,12 +357,8 @@ header {
     z-index: 10;
 }
 
-/* ================= ANIMACIONES DE ESTADO ================= */
+/* ANIMACIONES DE ESTADO  */
 
-/* SOLUCIÓN AL BUG: Usamos 'scale' nativo en lugar de 'transform: scale()' 
-   para no sobreescribir la posición 'transform: translate()' dada por JS */
-
-/* Aparición de nueva ficha */
 .tile-new {
     animation: scaleUp 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
@@ -367,7 +368,7 @@ header {
     100% { opacity: 1; scale: 1; }
 }
 
-/* Efecto de impacto/fusión corregido */
+/* Efecto de impacto */
 .tile-merged {
     animation: popGlow 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     z-index: 20; /* Se asegura de estar encima de otras durante el merge */
@@ -379,7 +380,7 @@ header {
     100% { scale: 1; filter: brightness(1); }
 }
 
-/* ================= ESTILOS DE NÚMEROS (Estética Moderna) ================= */
+/*  ESTILOS DE NÚMEROS  */
 .tile-2 { background: #334155; color: #F1F5F9; border: 1px solid rgba(255,255,255,0.05); }
 .tile-4 { background: #475569; color: #F1F5F9; border: 1px solid rgba(255,255,255,0.05); }
 .tile-8 { background: #0284C7; color: #FFF; }
